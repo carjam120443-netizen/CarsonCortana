@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sys
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QLabel, QLineEdit, QMainWindow,
     QPushButton, QScrollArea, QVBoxLayout, QWidget, QComboBox
@@ -33,6 +33,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Carson Cortana")
+        self.setWindowIcon(QIcon("assets/carson-cortana.svg"))
         self.resize(1050, 720)
         self.setMinimumSize(780, 560)
         self.assistant = Assistant()
@@ -154,6 +155,7 @@ class MainWindow(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    app.setWindowIcon(QIcon("assets/carson-cortana.svg"))
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
     window = MainWindow()
