@@ -1,6 +1,17 @@
 # Carson Cortana
 
-A custom Windows desktop assistant inspired by the original Cortana, built by CarsonTech.
+<p align="center">
+  <img src="assets/carson-cortana.svg" alt="Carson Cortana app icon" width="160">
+</p>
+
+<h1 align="center">Carson Cortana</h1>
+<p align="center">A custom Windows desktop assistant inspired by the original Cortana, built by CarsonTech.</p>
+
+<p align="center">
+  <a href="https://github.com/carjam120443-netizen/CarsonCortana/actions"><img alt="Build installer" src="https://github.com/carjam120443-netizen/CarsonCortana/actions/workflows/build-windows.yml/badge.svg"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%2F11-168cff">
+  <img alt="License" src="https://img.shields.io/badge/status-prototype-blue">
+</p>
 
 ## Install (Windows 10/11)
 
@@ -13,7 +24,7 @@ Tagged releases (for example, `v1.0.0`) will also publish the installer under **
 
 ## Features in this prototype
 
-- Dark CarsonTech desktop interface.
+- Custom Carson Cortana app icon and dark CarsonTech desktop interface.
 - Offline allowlisted commands: open Notepad, open Calculator, and show basic system information.
 - Optional local AI chat through Ollama. Ollama and the `qwen2.5:3b` model are not bundled.
 - No mandatory API key or cloud account.
@@ -22,8 +33,9 @@ Tagged releases (for example, `v1.0.0`) will also publish the installer under **
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m pip install pyinstaller
-pyinstaller --noconfirm --clean --windowed --onedir --name CarsonCortana main.py
+python -m pip install pyinstaller pillow
+python tools/make_icon.py
+pyinstaller --noconfirm --clean --windowed --onedir --name CarsonCortana --icon assets/carson-cortana.ico --add-data "assets;assets" main.py
 ```
 
 The installer is built in GitHub Actions with Inno Setup. The packaged app includes its Python runtime and dependencies, so end users do not need to install Python.
