@@ -15,7 +15,7 @@ QMainWindow, QWidget#root { background: #101318; color: #e8edf5; }
 QWidget { font-family: 'Segoe UI'; font-size: 10pt; }
 QFrame#sidebar { background: #0b0e13; border-right: 1px solid #202936; }
 QLabel#brand { color: #f1f5fb; font-size: 15pt; font-weight: 700; }
-QLabel#muted { color: #8492a6; }
+QLabel#muted { color: #8492a6; }\nQLabel { color: #e8edf5; }\nQLabel#aiStatus { color: #f0c36d; font-size: 9pt; font-weight: 600; padding: 6px 10px; background: #24202a; border: 1px solid #493d2c; border-radius: 8px; }
 QLabel#eyebrow { color: #43a5ff; font-size: 9pt; font-weight: 700; letter-spacing: 2px; }
 QLabel#hero { color: #f4f7fc; font-size: 23pt; font-weight: 600; }
 QLabel#orb { color: #168cff; font-size: 48pt; }
@@ -25,7 +25,7 @@ QPushButton#nav { text-align: left; background: transparent; border: 0; padding:
 QPushButton#nav:hover { background: #172231; color: #fff; }
 QPushButton#primary { background: #087fe5; color: white; border: 0; font-weight: 600; }
 QLineEdit, QComboBox { background: #171d27; border: 1px solid #2b394b; border-radius: 10px; padding: 12px; color: #f3f7fc; }
-QScrollArea { border: 0; background: transparent; }
+QScrollArea { border: 0; background: #101318; }
 QFrame#message { background: #171e29; border: 1px solid #263448; border-radius: 12px; }
 QFrame#userMessage { background: #102d49; border: 1px solid #174c78; border-radius: 12px; }
 """
@@ -109,7 +109,7 @@ class MainWindow(QMainWindow):
         self.message_layout = QVBoxLayout(self.messages)
         self.message_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         self.message_layout.setSpacing(10)
-        self.scroll.setWidget(self.messages)
+        self.messages.setStyleSheet("background: transparent;")\n        self.scroll.setWidget(self.messages)\n        self.scroll.viewport().setStyleSheet("background: #101318;")
         content.addWidget(self.scroll, 1)
 
         composer = QHBoxLayout()
@@ -139,7 +139,7 @@ class MainWindow(QMainWindow):
         name = QLabel(speaker.upper())
         name.setObjectName("eyebrow")
         body = QLabel(text)
-        body.setWordWrap(True)
+        body.setStyleSheet("color: #e8edf5; background: transparent;")\n        body.setWordWrap(True)
         body.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         box.addWidget(name)
         box.addWidget(body)
